@@ -35,26 +35,51 @@ public class Simulation {
         }
     }
 
-    public void run() {
-        for (int i = 0; i < totalFloors; i++) {
-            Floor floor = floors.get(i);
-            if (floor.hasWaitingPeople()) {
-                System.out.println("\nPeople waiting at floor " + i + ":");
-                for (Person p : floor.getWaitingQueue()) {
-                    System.out.println(" - " + p);
-                }
+    private void serveFloor(Floor floor, Direction dir) {
+        List<Person> remaining = new ArrayList<>();
 
-                while (floor.hasWaitingPeople()) {
-                    Person p = floor.getNextPerson();
-                    elevator.moveToFloor(p.getOriginFloor());
-                    elevator.openDoors();
-                    System.out.println("Picked up " + p);
-                    elevator.moveToFloor(p.getDestinationFloor());
-                    System.out.println("Dropped off " + p + "\n");
+        while (floor.hasWaitingPeople()) {
+            Person p = floor.getNextPerson();
+            if (p.getDirection() == dir) {
+                elevator.moveToFloor(p.getOriginFloor());
+                elevator.openDoors();
+                System.out.println("Picked up " + p);
+                elevator.moveToFloor(p.getDestinationFloor());
+                System.out.println("Dropped off " + p + "\n");
+            } else {
+                // save for later when going the opposite direction
+                remaining.add(p);
+            }
+        }
+
+        // put people back in queue who weren't served this round
+        for (Person p : remaining) {
+            floor.addPerson(p);
+        }
+    }
+
+
+    public void run() {
+        System.out.println("Starting directional priority simulation...\n");
+
+        Direction[] directions = {Direction.UP, Direction.DOWN};
+
+        for (Direction dir : directions) {
+            elevator.setCurrentDirection(dir);
+            System.out.println("Serving all " + dir + " requests:");
+
+            if (dir == Direction.UP) {
+                for (int i = 0; i < totalFloors; i++) {
+                    serveFloor(floors.get(i), dir);
+                }
+            } else {
+                for (int i = totalFloors - 1; i >= 0; i--) {
+                    serveFloor(floors.get(i), dir);
                 }
             }
         }
 
-        System.out.println("Simulation complete.");
-    }
+        System.out.println("All directional requests complete.");
+    }   
+
 }

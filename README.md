@@ -5,8 +5,15 @@ This project simulates a multi-floor elevator system using Java. It models peopl
 ## Features
 - Randomly generated people with origin and destination floors
 - Elevator moves sequentially to pick up and drop off passengers
-- Simulates elevator movement with time delay
+- **Directional priority logic**: handles all UP requests before DOWN
 - Modular design (Elevator, Person, Floor, Simulation)
+- Scalable for multiple elevators (coming soon)
+
+## Future Features
+- ✅ Directional priority (added!)
+- ⏳ Support for multiple elevators
+- ⏳ Dynamic simulation loop (time-based request generation)
+- ⏳ GUI visualization (JavaFX)
 
 ## File Structure
 

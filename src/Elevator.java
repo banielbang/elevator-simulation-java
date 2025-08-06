@@ -1,10 +1,12 @@
 public class Elevator {
     private int currentFloor;
     private boolean doorsOpen;
+    private Direction currentDirection;
 
     public Elevator() {
         this.currentFloor = 0; // lobby
         this.doorsOpen = false;
+        this.currentDirection = Direction.UP;
     }
 
     public void moveToFloor(int targetFloor) {
@@ -26,6 +28,14 @@ public class Elevator {
     public void openDoors() {
         doorsOpen = true;
         System.out.println("Doors are now open.");
+    }
+
+    public Direction getCurrentDirection() {
+        return currentDirection;
+    }
+
+    public void setCurrentDirection(Direction dir) {
+        this.currentDirection = dir;
     }
 
     public int getCurrentFloor() {
